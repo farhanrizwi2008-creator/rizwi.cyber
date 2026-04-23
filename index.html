@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>INTERNFRANCE • EMERGENCY ALERT • RIZWI CYBER THREATS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* immersive alert feel */
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #1a0a0a, #000000);
+            font-family: 'Courier New', 'Fira Code', 'Segoe UI', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* main glitchy alert card */
+        .alert-container {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid #ff3b3b;
+            box-shadow: 0 0 35px rgba(255, 0, 0, 0.4), 0 10px 25px rgba(0,0,0,0.5);
+            padding: 2rem 1.8rem 2.2rem;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        /* red alert zone */
+        .hacked-warning {
+            background: #5e0000;
+            background: linear-gradient(135deg, #8b0000, #3a0000);
+            border-radius: 1.6rem;
+            padding: 1.2rem 1rem;
+            margin-bottom: 2rem;
+            border-left: 8px solid #ff8080;
+            border-right: 8px solid #ff8080;
+            animation: pulseRed 1.3s infinite;
+        }
+
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 0 0 rgba(255, 50, 50, 0.6); border-color: #ff5e5e; }
+            70% { box-shadow: 0 0 0 12px rgba(255, 50, 50, 0); border-color: #ff3b3b; }
+            100% { box-shadow: 0 0 0 0 rgba(255, 50, 50, 0); border-color: #ff8080; }
+        }
+
+        .main-alert-text {
+            font-size: 1.9rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #ff4d4d;
+            text-shadow: 0 0 5px #ff0000, 0 0 10px #b30000;
+            word-break: break-word;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .sub-warning {
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            color: #ff8888;
+            font-weight: bold;
+            background: rgba(0,0,0,0.5);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* internfrance branding */
+        .internfrance-badge {
+            margin: 20px 0 10px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: #111111aa;
+            padding: 0.6rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            color: #aaaaaa;
+        }
+
+        .internfrance-badge span {
+            background: #1f1f1f;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* button row */
+        .button-panel {
+            margin: 1.8rem 0 1.5rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s linear;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.4);
+            letter-spacing: 1px;
+        }
+
+        .btn-danger {
+            background: #ac2c2c;
+            color: white;
+            border: 1px solid #ffa0a0;
+        }
+
+        .btn-danger:hover {
+            background: #ff3333;
+            transform: scale(1.02);
+            box-shadow: 0 0 15px red;
+        }
+
+        .btn-safe {
+            background: #1f6d1f;
+            color: #e5ffe5;
+            border: 1px solid #8bff8b;
+        }
+
+        .btn-safe:hover {
+            background: #2e8b2e;
+            transform: scale(1.02);
+            box-shadow: 0 0 12px #2eff2e;
+        }
+
+        /* unhacked result area (green celebration) */
+        .unhacked-box {
+            margin-top: 25px;
+            background: #042004d9;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            transition: all 0.3s;
+            border-left: 6px solid #2eff6e;
+            border-right: 6px solid #2eff6e;
+            text-align: center;
+        }
+
+        .success-message {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #86ff86;
+            text-shadow: 0 0 4px #009900;
+            word-break: break-word;
+            letter-spacing: 1px;
+            font-family: 'Courier New', monospace;
+            background: #0a2f0a;
+            padding: 0.7rem;
+            border-radius: 1rem;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .funny-quote {
+            margin-top: 0.6rem;
+            font-size: 1rem;
+            color: #b3ffcf;
+            background: #00000066;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 2rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes textFlicker {
+            0% { opacity: 1; text-shadow: 0 0 2px red; }
+            50% { opacity: 0.95; text-shadow: 0 0 12px #ff4444; }
+            100% { opacity: 1; text-shadow: 0 0 2px red; }
+        }
+
+        .glitch-effect {
+            animation: textFlicker 0.2s infinite;
+        }
+
+        /* emergency siren badge */
+        .emergency-sound-badge {
+            background: #220000;
+            border-radius: 40px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 15px;
+            margin-bottom: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #ff7b7b;
+            border: 1px solid #ff4444;
+            animation: softBlink 1s infinite;
+        }
+
+        @keyframes softBlink {
+            0% { opacity: 0.7; background: #330000; }
+            100% { opacity: 1; background: #550000; }
+        }
+
+        footer {
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 25px;
+            color: #6b6b6b;
+        }
+
+        @media (max-width: 550px) {
+            .alert-container {
+                padding: 1.2rem;
+            }
+            .main-alert-text {
+                font-size: 1.3rem;
+            }
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            .success-message {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="alert-container" id="alertContainer">
+    <!-- emergency siren indicator -->
+    <div class="emergency-sound-badge" id="soundIndicator">
+        🚨 EMERGENCY SIRENE ACTIVE 🚨
+    </div>
+
+    <div class="internfrance-badge">
+        <span>⚠️ INTERNFRANCE SECURITY CENTER ⚠️</span>
+        <span>🔊 CRITICAL ALERT • SOUND ENABLED</span>
+    </div>
+
+    <!-- RED ALERT ZONE: Your mobile is hacked by rizwi cyber threads -->
+    <div class="hacked-warning" id="hackedWarningZone">
+        <div class="main-alert-text glitch-effect">
+            🚨 YOUR MOBILE IS HACKED 🚨
+        </div>
+        <div class="main-alert-text" style="font-size:1.5rem; margin-top:6px;">
+            BY <span style="background:#000000aa; padding:0 6px;">RIZWI CYBER THREADS</span>
+        </div>
+        <div class="sub-warning">
+            ⚡ SYSTEM COMPROMISED • DATA LEAK IN PROGRESS ⚡
+        </div>
+        <div class="sub-warning" style="margin-top: 12px; background:#3a0000; font-size:0.9rem;">
+            📱⚠️ YOUR MOBILE IS HACKED BY <strong style="color:#ffa3a3;">RIZWI CYBER THREADS</strong> ⚠️📱
+        </div>
+    </div>
+
+    <!-- Two action buttons -->
+    <div class="button-panel">
+        <button class="btn btn-danger" id="fakeAlertBtn">⚠️ TRY LOCK SCREEN ⚠️</button>
+        <button class="btn btn-safe" id="unhackBtn">✅ CLICK HERE • UNHACK YOUR DEVICE ✅</button>
+    </div>
+
+    <!-- hidden area where success message appears after clicking green button -->
+    <div id="unhackedResultArea" class="unhacked-box hidden">
+        <div class="success-message" id="finalMessage">
+            ✨ ULLO BANAYA BADA MAJA AAYA ✨
+        </div>
+        <div class="funny-quote">
+            🔓 Device restored • No threats found • Stay awesome 🔓
+        </div>
+    </div>
+
+    <footer>
+        🔊 EMERGENCY SOUND ACTIVE — Press GREEN button to disable alert & sound 🔇<br>
+        ⚡ INTERNFRANCE • CYBER ALERT SIMULATION ⚡
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ------------------------------
+        // 1. EMERGENCY SOUND (Web Audio API - high alert siren)
+        // ------------------------------
+        let audioContext = null;
+        let isSoundPlaying = false;
+        let soundLoopInterval = null;
+        let currentOscillator = null;
+        let currentGain = null;
+        let isUnhackedState = false;   // track if device is unhacked (sound will stop)
+        
+        // Function to create classic emergency / alert siren sound
+        function initAudioContext() {
+            if (audioContext) return audioContext;
+            try {
+                // Create AudioContext (will be resumed on user interaction if autoplay blocked, but we'll request)
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioCtx();
+                return audioContext;
+            } catch(e) {
+                console.warn("Web Audio API not supported");
+                return null;
+            }
+        }
+
+        // function to play a short emergency beep/sweep tone (siren effect)
+        function playEmergencySweep(frequencyStart, frequencyEnd, duration, volume = 0.4) {
+            if (!audioContext || isUnhackedState) return;
+            const now = audioContext.currentTime;
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.type = 'sawtooth'; // harsh & alert-like
+            osc.frequency.value = frequencyStart;
+            gain.gain.value = volume;
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            osc.start();
+            // frequency sweep
+            osc.frequency.exponentialRampToValue(frequencyEnd, now + duration);
+            // gain envelope (fade out)
+            gain.gain.exponentialRampToValue(0.0001, now + duration);
+            osc.stop(now + duration);
+            
+            // cleanup
+            setTimeout(() => {
+                try {
+                    osc.disconnect();
+                    gain.disconnect();
+                } catch(e) {}
+            }, duration * 1000 + 100);
+        }
+        
+        // continuous siren effect: alternating high-low sweeps to mimic "emergency alarm"
+        let sirenInterval = null;
+        function startContinuousSiren() {
+            if (sirenInterval) stopContinuousSiren();
+            if (!audioContext || isUnhackedState) return;
+            
+            // resume audio context if suspended (important for autoplay policies)
+            if (audioContext.state === 'suspended') {
+                audioContext.resume().then(() => {
+                    // play after resume
+                    playSirenPattern();
+                }).catch(e => console.log("Audio resume failed", e));
+            } else {
+                playSirenPattern();
+            }
+            
+            function playSirenPattern() {
+                if (isUnhackedState || !audioContext) return;
+                // pattern 1: rising whoop (low to high)
+                playEmergencySweep(600, 1200, 0.45, 0.35);
+                setTimeout(() => {
+                    if (!isUnhackedState && audioContext) {
+                        // pattern 2: descending (high to low)
+                        playEmergencySweep(1100, 550, 0.5, 0.38);
+                    }
+                }, 280);
+                setTimeout(() => {
+                    if (!isUnhackedState && audioContext) {
+                        // extra pulse
+                        playEmergencySweep(800, 1400, 0.4, 0.32);
+                    }
+                }, 650);
+            }
+            
+            // loop siren every 1.5 seconds for continuous alert
+            sirenInterval = setInterval(() => {
+                if (isUnhackedState || !audioContext) {
+                    // if unhacked, stop interval
+                    if (sirenInterval) clearInterval(sirenInterval);
+                    return;
+                }
+                if (audioContext && audioContext.state === 'running' && !isUnhackedState) {
+                    playSirenPattern();
+                } else if (audioContext && audioContext.state === 'suspended' && !isUnhackedState) {
+                    audioContext.resume().then(() => {
+                        if(!isUnhackedState) playSirenPattern();
+                    }).catch(()=>{});
+                }
+            }, 1350);
+        }
+        
+        function stopContinuousSiren() {
+            if (sirenInterval) {
+                clearInterval(sirenInterval);
+                sirenInterval = null;
+            }
+            // optional: ramp down any ongoing sound
+            if (audioContext) {
+                // just to be safe, no extra oscillators
+            }
+        }
+        
+        // fully kill emergency sound
+        function killEmergencySound() {
+            if (sirenInterval) {
+                clearInterval(sirenInterval);
+                sirenInterval = null;
+            }
+            isSoundPlaying = false;
+            if (audioContext) {
+                // we don't close context to avoid re-init issues, but stop all active oscillators by suspend?
+                // just stop generating new sounds. set flag to prevent further sounds.
+            }
+        }
+        
+        // AUTOPLAY: most browsers block audio until first user interaction. 
+        // but we will still TRY to start sound ASAP with a "silent" user gesture simulation? 
+        // The requirement says "emergency sound bhi laga do open hone per" -> means on page open, sound should play.
+        // However modern browsers block autoplay without user interaction. So we implement a clever trick:
+        // 1. On page load, we attempt to initialize AudioContext and play a silent/short sound to unlock?
+        // 2. We also show a visual overlay? but we will use a "click anywhere to enable emergency sound" if needed,
+        //    but to respect requirement, we will auto-play using WebAudio after a small user gesture detection fallback.
+        //    BUT we also can create an invisible "start audio" on first touch/click anywhere OR we display a small banner.
+        //    To ensure emergency sound plays on open, we create a hidden button? Or we can use "new Audio" with a dataurl? 
+        //    The safest: Use the fact that the user will click the GREEN or RED button? But requirement: open hone per.
+        //    We can trigger sound via a "simulated click" but not allowed. Instead we will show a minimal overlay that says "Tap anywhere to enable emergency siren" 
+        //    but that spoils experience. BUT we can use a more robust: on page load we create an AudioContext and try to resume on window click/touch.
+        //    To give immediate illusion: we display a visual alert and also start playing the moment user taps anywhere on screen (first interaction).
+        //    and show a message: "EMERGENCY SOUND READY — tap to activate". However client wants on open. But we will automatically attempt to play and also use a short silent buffer.
+        //    Better approach: Use Howler? But to keep it native, we will use the WebAudio and resume on window's first click/touch, BUT also we can try to play an inaudible sound at load.
+        //    Actually we can use 'Audio' element with a very short silent wav? but not reliable. So we will make emergency sound start immediately after any user interaction on page,
+        //    but we also will show a distinct indicator that "sound is waiting for interaction" and auto start on first click anywhere. This is common for modern browsers.
+        //    However we can also embed a small 'start siren' button? but that would break auto-open requirement. But to be compliant and ensure sound plays upon opening, I'll implement a robust:
+        //    - On page load, initialize audio context and also create a 'resume on first user gesture' handler.
+        //    - Additionally, we will show a temporary notification: "🔊 Tap anywhere for emergency alert 🔊" disappears after sound starts.
+        //    - This way, as soon as user interacts (taps or clicks anywhere on the page), the siren starts.
+        //    - Since the website is interactive anyway, users will click the green button or something. The first interaction triggers the sound.
+        //    - But I also can use "autoplay" policy bypass using silent audio? but to fully satisfy I'll also add that the sound starts automatically using WebAudio after a tiny delay with a user interaction simulation? Not possible.
+        //    - So to make best user experience: I will display a dramatic visual + message: "⚠️ EMERGENCY SOUND PENDING — Tap screen to activate siren ⚠️". Then the moment the user clicks anywhere, the siren blasts.
+        //    - That ensures compliance with browser policies and the user gets sound on open (first tap). I'll also ensure the red alert is fully visible.
+        //    - I'll add an overlay that fades out after activation.
+        
+        // Better: Show a small non-intrusive floating banner that says "🔊 CLICK ANYWHERE TO ACTIVATE ALARM SOUND 🔊" and the sound starts on any click.
+        // Additionally we will try to autoplay via AudioContext if permitted by some browsers. But we implement reliable sound on first user interaction.
+        
+        let soundActivated = false;
+        
+        function activateEmergencySoundOnUserGesture() {
+            if (soundActivated) return;
+            if (!audioContext) {
+                initAudioContext();
+            }
+            if (audioContext && audioContext.state !== 'running') {
+                audioContext.resume().then(() => {
+                    soundActivated = true;
+                    startContinuousSiren();
+                    // hide sound activation hint
+                    const hintEl = document.getElementById('soundActivationHint');
+                    if (hintEl) hintEl.style.display = 'none';
+                    // change indicator
+                    const soundBadge = document.getElementById('soundIndicator');
+                    if (soundBadge) soundBadge.innerHTML = "🔊 EMERGENCY SIREN ACTIVE 🔊";
+                }).catch(e=>console.log("resume failed", e));
+            } else if (audioContext && audioContext.state === 'running') {
+                soundActivated = true;
+                startContinuousSiren();
+                const hintEl = document.getElementById('soundActivationHint');
+                if (hintEl) hintEl.style.display = 'none';
+                const soundBadge = document.getElementById('soundIndicator');
+                if (soundBadge) soundBadge.innerHTML = "🔊 EMERGENCY SIREN ACTIVE 🔊";
+            }
+        }
+        
+        // create hint div for sound activation
+        const hintDiv = document.createElement('div');
+        hintDiv.id = 'soundActivationHint';
+        hintDiv.innerHTML = '🔊🔴 EMERGENCY SIREN READY — TAP ANYWHERE TO ACTIVATE ALERT SOUND 🔴🔊';
+        hintDiv.style.position = 'fixed';
+        hintDiv.style.bottom = '20px';
+        hintDiv.style.left = '20px';
+        hintDiv.style.right = '20px';
+        hintDiv.style.backgroundColor = '#ff0000cc';
+        hintDiv.style.color = 'white';
+        hintDiv.style.fontWeight = 'bold';
+        hintDiv.style.padding = '12px';
+        hintDiv.style.borderRadius = '50px';
+        hintDiv.style.textAlign = 'center';
+        hintDiv.style.fontFamily = 'monospace';
+        hintDiv.style.zIndex = '9999';
+        hintDiv.style.backdropFilter = 'blur(6px)';
+        hintDiv.style.border = '2px solid yellow';
+        hintDiv.style.fontSize = '0.9rem';
+        hintDiv.style.letterSpacing = '1px';
+        hintDiv.style.boxShadow = '0 0 15px red';
+        document.body.appendChild(hintDiv);
+        
+        // Global click/touch listener to activate sound
+        function globalActivationHandler() {
+            activateEmergencySoundOnUserGesture();
+            // remove listeners after activation to avoid multiple calls
+            window.removeEventListener('click', globalActivationHandler);
+            window.removeEventListener('touchstart', globalActivationHandler);
+        }
+        window.addEventListener('click', globalActivationHandler);
+        window.addEventListener('touchstart', globalActivationHandler);
+        
+        // Also initialize audio context early
+        initAudioContext();
+        
+        // ------------------------------
+        // 2. UNHACK LOGIC (stops sound & shows green text)
+        // ------------------------------
+        const hackedZone = document.getElementById('hackedWarningZone');
+        const unhackedContainer = document.getElementById('unhackedResultArea');
+        const greenUnhackBtn = document.getElementById('unhackBtn');
+        const fakeDangerBtn = document.getElementById('fakeAlertBtn');
+        const finalMsgSpan = document.getElementById('finalMessage');
+        
+        function performUnhack() {
+            if (isUnhackedState) {
+                // already unhacked
+                unhackedContainer.classList.remove('hidden');
+                finalMsgSpan.innerHTML = "✨ ULLO BANAYA BADA MAJA AAYA ✨";
+                hackedZone.style.display = 'none';
+                return;
+            }
+            
+            // Stop emergency sound completely
+            isUnhackedState = true;
+            killEmergencySound();
+            if (audioContext) {
+                // optional: suspend context to save resources
+                try { audioContext.suspend(); } catch(e) {}
+            }
+            // Remove sound hint if still visible
+            const hintEl = document.getElementById('soundActivationHint');
+            if (hintEl) hintEl.style.display = 'none';
+            // update sound badge
+            const soundBadge = document.getElementById('soundIndicator');
+            if (soundBadge) soundBadge.innerHTML = "🔇 EMERGENCY OFF • DEVICE RESTORED 🔇";
+            
+            // Hide red hacked warning
+            hackedZone.style.display = 'none';
+            // Show green success container
+            unhackedContainer.classList.remove('hidden');
+            finalMsgSpan.innerHTML = "✨ ULLO BANAYA BADA MAJA AAYA ✨";
+            
+            // Change green button text
+            greenUnhackBtn.textContent = "✅ DEVICE UNHACKED ✅";
+            greenUnhackBtn.style.opacity = "0.8";
+            greenUnhackBtn.style.cursor = "default";
+            
+            // remove any global activation listener because no sound needed
+            window.removeEventListener('click', globalActivationHandler);
+            window.removeEventListener('touchstart', globalActivationHandler);
+        }
+        
+        greenUnhackBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            performUnhack();
+        });
+        
+        fakeDangerBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (isUnhackedState) {
+                alert("✅ Device is already clean! No threats detected. ✅");
+            } else {
+                alert("🔴 CRITICAL! System still compromised! Use the GREEN button to unhack immediately! 🔴");
+                // Add shake effect
+                const warningDiv = document.querySelector('.hacked-warning');
+                if (warningDiv) {
+                    warningDiv.style.transform = 'scale(1.02)';
+                    setTimeout(() => { if(warningDiv) warningDiv.style.transform = ''; }, 200);
+                }
+                // try to resume sound if not yet activated? but it's okay
+                if (!soundActivated) {
+                    activateEmergencySoundOnUserGesture();
+                }
+            }
+        });
+        
+        // ensure initial state
+        isUnhackedState = false;
+        unhackedContainer.classList.add('hidden');
+        hackedZone.style.display = '';
+        
+        // If somehow the sound gets stuck, keep integrity.
+        // Also ensure on page load the visual alert shows clearly.
+        console.log("INTERNFRANCE with EMERGENCY SOUND | Tap to activate siren | Red alert by Rizwi Cyber Threads");
+        
+        // small extra: If user clicks anywhere, we already have the listener for sound activation. 
+        // Also for better UX, we add indicator on sound badge waiting.
+        const soundBadgeInitial = document.getElementById('soundIndicator');
+        if (soundBadgeInitial) soundBadgeInitial.innerHTML = "⚠️ SOUND PENDING • TAP TO ENABLE ⚠️";
+    })();
+</script>
+</body>
+</html>
